@@ -26,7 +26,8 @@ yarn_cmd --cwd server ensure-cache
 yarn_cmd --cwd server build
 TARGET=$(tr -d '\r\n' < server/target.txt)
 [[ "$TARGET" =~ ^osrs-[0-9]+_[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]]
-PUBLIC_URL=/ REACT_APP_TSPS_OFFLINE=1 REACT_APP_CACHE_BASE_URL=/caches/ \
+# Keep upstream client lint warnings visible without failing APK packaging.
+CI=false PUBLIC_URL=/ REACT_APP_TSPS_OFFLINE=1 REACT_APP_CACHE_BASE_URL=/caches/ \
  REACT_APP_DEFAULT_WS_URL=ws://127.0.0.1:43594 REACT_APP_DEFAULT_SERVER_ADDRESS=127.0.0.1:43594 \
  REACT_APP_DEFAULT_SERVER_SECURE=false REACT_APP_DEFAULT_SERVER_NAME='Offline World' \
  REACT_APP_SERVERS_JSON='[{"name":"Offline World","address":"127.0.0.1:43594","secure":false,"maxPlayers":1}]' \
