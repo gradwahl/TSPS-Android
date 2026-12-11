@@ -1,0 +1,8 @@
+work/
+output/
+android/.gradle/
+android/local.properties
+android/**/build/
+android/app/src/main/assets/
+
+android/app/libnode/

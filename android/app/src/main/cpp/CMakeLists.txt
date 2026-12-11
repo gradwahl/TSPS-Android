@@ -1,0 +1,7 @@
+cmake_minimum_required(VERSION 3.22.1)
+project(tsps_offline LANGUAGES CXX)
+add_library(node SHARED IMPORTED)
+set_target_properties(node PROPERTIES IMPORTED_LOCATION "${CMAKE_CURRENT_SOURCE_DIR}/../../../libnode/bin/${ANDROID_ABI}/libnode.so")
+add_library(tspsnode SHARED bridge.cpp)
+target_compile_features(tspsnode PRIVATE cxx_std_17)
+target_link_libraries(tspsnode PRIVATE node log)
